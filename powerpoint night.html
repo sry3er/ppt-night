@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelo & Vraj Birthday Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        @keyframes slideInExplosion {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-180deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes spinFast {
+            from { transform: rotate(0deg) scale(1); }
+            to { transform: rotate(1080deg) scale(1.5); }
+        }
+        
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes photoGlow {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.8),
+                            0 0 60px rgba(255, 215, 0, 0.6),
+                            0 0 90px rgba(255, 215, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 215, 0, 1),
+                            0 0 100px rgba(255, 215, 0, 0.8),
+                            0 0 150px rgba(255, 215, 0, 0.6);
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+        
+        .slide h1 {
+            font-size: 4em;
+            margin-bottom: 30px;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+        }
+        
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.8em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        
+        .slide ul {
+            list-style: none;
+            text-align: left;
+            max-width: 800px;
+        }
+        
+        .slide li:before {
+            content: "🎂 ";
+        }
+        
+        /* Animated text */
+        .animated-text {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .animated-text.show {
+            animation: fadeInUp 0.8s forwards;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        /* Photo slide special styling */
+        .photo-slide {
+            background: linear-gradient(45deg, #000000, #1a1a1a, #000000);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-slide::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            animation: spin 20s linear infinite;
+        }
+        
+        .photo-container {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .photo-frame {
+            position: relative;
+            display: inline-block;
+            padding: 20px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            border-radius: 20px;
+            animation: photoGlow 2s ease-in-out infinite;
+            transform: rotate(-2deg);
+        }
+        
+        .photo-frame img {
+            max-width: 350px;
+            max-height: 350px;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            border: 5px solid white;
+        }
+        
+        .sparkle {
+            position: absolute;
+            font-size: 2em;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .sparkle:nth-child(1) { top: -20px; left: -20px; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: -20px; right: -20px; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { bottom: -20px; left: -20px; animation-delay: 1s; }
+        .sparkle:nth-child(4) { bottom: -20px; right: -20px; animation-delay: 1.5s; }
+        
+        /* Slide-specific styles */
+        .slide1 {
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0);
+            color: white;
+            animation: rainbow 5s linear infinite;
+        }
+        
+        .slide1 h1 {
+            animation: bounce 1s ease-in-out infinite;
+        }
+        
+        .slide2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .slide3 {
+            background: linear-gradient(to right, #f83600 0%, #f9d423 100%);
+            color: #000;
+        }
+        
+        .slide4 {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            color: #333;
+        }
+        
+        .slide5 {
+            background: linear-gradient(to top, #0ba360 0%, #3cba92 100%);
+            color: white;
+        }
+        
+        .slide6 {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            color: #333;
+        }
+        
+        .slide7 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .slide8 {
+            background: linear-gradient(to right, #00c6ff 0%, #0072ff 100%);
+            color: white;
+        }
+        
+        .spinning {
+            display: inline-block;
+            animation: spinFast 2s ease-in-out infinite;
+        }
+        
+        .shaking {
+            display: inline-block;
+            animation: shake 0.5s infinite;
+        }
+        
+        .pulsing {
+            display: inline-block;
+            animation: pulse 1s ease-in-out infinite;
+        }
+        
+        .wiggling {
+            display: inline-block;
+            animation: wiggle 0.5s ease-in-out infinite;
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        button {
+            background: white;
+            border: 3px solid #333;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-family: 'Comic Sans MS', cursive;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+        }
+        
+        button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+        }
+        
+        button:active {
+            transform: translate(5px, 5px);
+            box-shadow: none;
+        }
+        
+        .counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border: 3px solid #333;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+        }
+        
+        .emoji-rain {
+            position: absolute;
+            font-size: 3em;
+            animation: fall 3s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        .explosion {
+            position: absolute;
+            font-size: 5em;
+            animation: explode 1s ease-out forwards;
+        }
+        
+        @keyframes explode {
+            to {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .gif-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .gif-upload-section {
+            position: fixed;
+            top: 80px;
+            left: 30px;
+            background: white;
+            padding: 15px;
+            border: 3px solid #333;
+            border-radius: 10px;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: opacity 0.3s;
+        }
+        
+        .gif-upload-section.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .gif-upload-section p {
+            font-size: 1em;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+        
+        .gif-upload-section input {
+            padding: 8px;
+            font-size: 0.9em;
+            font-family: 'Comic Sans MS', cursive;
+            background: white;
+            border: 2px solid #333;
+            cursor: pointer;
+        }
+        
+        .floating-gif {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            animation: floatGif 3s ease-in-out infinite;
+            opacity: 0.8;
+        }
+        
+        @keyframes floatGif {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="counter">Slide <span id="current">1</span> / 8</div>
+    
+    <div class="gif-upload-section">
+        <p>Upload GIF for Slide 7:</p>
+        <input type="file" id="gifUpload" accept="image/gif,image/webp,image/*">
+    </div>
+    
+    <div class="slide-container">
+        <!-- Slide 1 -->
+        <div class="slide slide1 active">
+            <h1 class="animated-text">🎉 ANGELO & VRAJ 🎉</h1>
+            <h2 class="animated-text">A COMPREHENSIVE ANALYSIS OF BIRTHDAYS</h2>
+            <p class="animated-text" style="font-size: 1.5em; margin-top: 30px;">By: Someone who cares WAY too much</p>
+            <p class="animated-text" style="font-size: 1.2em; font-style: italic;">Press → to begin this journey</p>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide slide2">
+            <h2 class="animated-text shaking">BREAKING NEWS</h2>
+            <h1 class="spinning animated-text">🎂</h1>
+            <p class="animated-text" style="font-size: 2.5em; margin-top: 30px;">Two (2) legends were born on this day</p>
+            <p class="animated-text pulsing" style="font-size: 1.5em;">Coincidence? I THINK NOT.</p>
+        </div>
+        
+        <!-- Slide 3: THE LEGENDS THEMSELVES -->
+        <div class="slide photo-slide">
+            <div class="photo-container animated-text">
+                <h2 class="pulsing" style="color: #ffd700; font-size: 3em; margin-bottom: 30px; text-shadow: 3px 3px 10px rgba(0,0,0,0.8);">THE LEGENDS THEMSELVES</h2>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+                    <div class="photo-frame">
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <img id="uploadedPhoto1" src="" alt="Angelo and Vraj" style="display: none;">
+                        <div id="photoPlaceholder1" style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 10px;">
+                            <p style="font-size: 1.2em; color: #ffd700;">📸 Photo 1</p>
+                            <input type="file" id="photoUpload1" accept="image/*" style="margin-top: 15px; padding: 8px; font-size: 0.9em; font-family: 'Comic Sans MS', cursive; background: white; border: 3px solid #333; cursor: pointer;">
+                        </div>
+                    </div>
+                    <div class="photo-frame">
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <img id="uploadedPhoto2" src="" alt="Angelo and Vraj" style="display: none;">
+                        <div id="photoPlaceholder2" style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 10px;">
+                            <p style="font-size: 1.2em; color: #ffd700;">📸 Photo 2</p>
+                            <input type="file" id="photoUpload2" accept="image/*" style="margin-top: 15px; padding: 8px; font-size: 0.9em; font-family: 'Comic Sans MS', cursive; background: white; border: 3px solid #333; cursor: pointer;">
+                        </div>
+                    </div>
+                    <div class="photo-frame">
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <div class="sparkle">✨</div>
+                        <img id="uploadedPhoto3" src="" alt="Angelo and Vraj" style="display: none;">
+                        <div id="photoPlaceholder3" style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 10px;">
+                            <p style="font-size: 1.2em; color: #ffd700;">📸 Photo 3</p>
+                            <input type="file" id="photoUpload3" accept="image/*" style="margin-top: 15px; padding: 8px; font-size: 0.9em; font-family: 'Comic Sans MS', cursive; background: white; border: 3px solid #333; cursor: pointer;">
+                        </div>
+                    </div>
+                </div>
+                <p class="animated-text" style="color: #ffd700; font-size: 2em; margin-top: 30px; text-shadow: 2px 2px 5px rgba(0,0,0,0.8);">🌟 ICONS 🌟</p>
+            </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="slide slide3">
+            <h2 class="animated-text wiggling">What is a Birthday?</h2>
+            <p class="animated-text" style="font-size: 2em; margin: 30px 0;">A birthday is when you celebrate NOT dying for another year</p>
+            <p class="animated-text" style="font-size: 1.5em;">Congratulations Angelo & Vraj on your continued survival! 🎊</p>
+        </div>
+        
+        <!-- Slide 5 -->
+        <div class="slide slide4">
+            <h2 class="animated-text">The Deep Meaning of Birthdays:</h2>
+            <ul>
+                <li class="animated-text">Mortality</li>
+                <li class="animated-text">Cake rights</li>
+                <li class="animated-text">Mandatory affection</li>
+                <li class="animated-text">Germ spreading tradition</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 6 -->
+        <div class="slide slide5">
+            <h2 class="animated-text">Why Angelo & Vraj are Special:</h2>
+            <ul style="font-size: 1.5em;">
+                <li class="animated-text">Efficiency</li>
+                <li class="animated-text">Double cake</li>
+                <li class="animated-text">Basically twins</li>
+                <li class="animated-text">Impressive math</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 7 -->
+        <div class="slide slide6">
+            <h2 class="animated-text shaking">Scientific Fact:</h2>
+            <p class="animated-text pulsing" style="font-size: 2.5em; margin: 40px 0;">Angelo and Vraj are now OFFICIALLY older than they were yesterday</p>
+            <p class="animated-text" style="font-size: 1.5em;">This has been peer-reviewed and confirmed by me</p>
+            <div class="gif-container"></div>
+        </div>
+        
+        <!-- Slide 8 -->
+        <div class="slide slide7">
+            <h2 class="animated-text">In Conclusion:</h2>
+            <p class="animated-text" style="font-size: 2em; margin: 30px 0;">Birthdays are a social construct BUT</p>
+            <p class="animated-text wiggling" style="font-size: 2em;">We're celebrating anyway because we need an excuse to eat good food</p>
+        </div>
+        
+        <!-- Slide 9 -->
+        <div class="slide slide8">
+            <h1 class="animated-text" style="font-size: 5em;">🎂🎉🎊</h1>
+            <h2 class="animated-text shaking">HAPPY BIRTHDAY</h2>
+            <h1 class="animated-text pulsing">ANGELO & VRAJ!</h1>
+            <p class="animated-text" style="font-size: 1.8em; margin-top: 40px;">May your year be filled with:</p>
+            <p class="animated-text" style="font-size: 1.5em;">(insert text here)</p>
+            <p class="animated-text" style="font-size: 2em; margin-top: 30px;">🥳🎈🎁</p>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="prev">← PREV</button>
+        <button id="next">NEXT →</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        let currentElement = 0;
+        let uploadedGifUrl = null;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function showNextElement() {
+            const currentSlideEl = slides[currentSlide];
+            const animatedElements = currentSlideEl.querySelectorAll('.animated-text');
+            
+            if (currentElement < animatedElements.length) {
+                animatedElements[currentElement].classList.add('show');
+                currentElement++;
+                return true;
+            }
+            return false;
+        }
+        
+        function showSlide(n, direction = 'forward') {
+            if (direction === 'forward') {
+                // Try to show next element first
+                if (showNextElement()) {
+                    return;
+                }
+            }
+            
+            // Move to next/prev slide
+            slides[currentSlide].classList.remove('active');
+            const prevSlide = currentSlide;
+            currentSlide = (n + totalSlides) % totalSlides;
+            const newSlide = slides[currentSlide];
+            newSlide.classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+            currentElement = 0;
+            
+            // Reset all animations
+            const allAnimated = newSlide.querySelectorAll('.animated-text');
+            allAnimated.forEach(el => el.classList.remove('show'));
+            
+            // Special effects for certain slides
+            if (currentSlide === 6 && direction === 'forward') {
+                addFloatingGifs();
+            }
+            
+            // Emoji rain on last slide
+            if (currentSlide === totalSlides - 1 && direction === 'forward') {
+                createEmojiRain();
+            }
+        }
+        
+        function goBack() {
+            const currentSlideEl = slides[currentSlide];
+            const animatedElements = currentSlideEl.querySelectorAll('.animated-text');
+            
+            // If we're in the middle of revealing elements, go back one element
+            if (currentElement > 0) {
+                currentElement--;
+                animatedElements[currentElement].classList.remove('show');
+            } else {
+                // Go to previous slide
+                showSlide(currentSlide - 1, 'backward');
+            }
+        }
+        
+        function createEmojiRain() {
+            const emojis = ['🎂', '🎉', '🎊', '🎈', '🎁', '🥳', '✨', '🎵'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji-rain';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.animationDelay = Math.random() * 2 + 's';
+                    emoji.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    slides[totalSlides - 1].appendChild(emoji);
+                    
+                    setTimeout(() => emoji.remove(), 5000);
+                }, i * 50);
+            }
+        }
+        
+        function createExplosion(slide) {
+            const explosionEmojis = ['💥', '⭐', '✨', '🎆'];
+            for (let i = 0; i < 20; i++) {
+                const explosion = document.createElement('div');
+                explosion.className = 'explosion';
+                explosion.textContent = explosionEmojis[Math.floor(Math.random() * explosionEmojis.length)];
+                explosion.style.left = '50%';
+                explosion.style.top = '50%';
+                explosion.style.setProperty('--x', (Math.random() - 0.5) * 500 + 'px');
+                explosion.style.setProperty('--y', (Math.random() - 0.5) * 500 + 'px');
+                slide.appendChild(explosion);
+                
+                setTimeout(() => explosion.remove(), 1000);
+            }
+        }
+        
+        function addFloatingGifs() {
+            const gifContainer = slides[6].querySelector('.gif-container');
+            gifContainer.innerHTML = ''; // Clear previous gifs
+            
+            if (!uploadedGifUrl) return; // Don't add gifs if none uploaded
+            
+            const positions = [
+                { top: '10%', left: '10%', delay: '0s' },
+                { top: '10%', right: '10%', delay: '0.5s' },
+                { top: '30%', left: '5%', delay: '1s' },
+                { top: '30%', right: '5%', delay: '1.5s' },
+                { bottom: '10%', left: '10%', delay: '0.3s' },
+                { bottom: '10%', right: '10%', delay: '0.8s' },
+                { top: '50%', left: '15%', delay: '1.2s' },
+                { top: '50%', right: '15%', delay: '0.6s' },
+            ];
+            
+            positions.forEach(pos => {
+                const img = document.createElement('img');
+                img.src = uploadedGifUrl;
+                img.className = 'floating-gif';
+                Object.assign(img.style, pos);
+                img.style.animationDelay = pos.delay;
+                gifContainer.appendChild(img);
+            });
+        }
+        
+        document.getElementById('next').addEventListener('click', () => showSlide(currentSlide + 1, 'forward'));
+        document.getElementById('prev').addEventListener('click', goBack);
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') showSlide(currentSlide + 1, 'forward');
+            if (e.key === 'ArrowLeft') goBack();
+        });
+        
+        // Handle photo upload
+        for (let i = 1; i <= 3; i++) {
+            document.getElementById(`photoUpload${i}`).addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const img = document.getElementById(`uploadedPhoto${i}`);
+                        img.src = event.target.result;
+                        img.style.display = 'block';
+                        document.getElementById(`photoPlaceholder${i}`).style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        // Handle GIF upload
+        document.getElementById('gifUpload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    uploadedGifUrl = event.target.result;
+                    // Hide the upload box after successful upload
+                    document.querySelector('.gif-upload-section').classList.add('hidden');
+                    // If we're already on slide 7, update the gifs immediately
+                    if (currentSlide === 6) {
+                        addFloatingGifs();
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
